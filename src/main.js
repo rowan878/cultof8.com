@@ -13,34 +13,78 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 const scene = new THREE.Scene();
 
 
-const camera = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
+// const camera = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
 
-const renderer = new THREE.WebGLRenderer({antialias:true});
-//renderer.setSize( window.innerWidth, window.innerHeight );
+// const renderer = new THREE.WebGLRenderer({antialias:true});
+// //renderer.setSize( window.innerWidth, window.innerHeight );
+// const app = document.querySelector('#app');
+
+// renderer.setSize(app.clientWidth, app.clientHeight)
+
+
+// // const controls = new OrbitControls( camera, renderer.domElement );
+// // // controls.update() must be called after any manual changes to the camera's transform
+// // camera.position.set( 0, 20, 100 );
+// // controls.update();
+// // function animate() {
+// // 	// required if controls.enableDamping or controls.autoRotate are set to true
+// // 	controls.update();
+// // 	renderer.render( scene, camera );
+// // }
+// // camera.setFocalLength(180);
+// // camera.updateProjectionMatrix();
+
+// camera.aspect = app.clientWidth / app.clientHeight;
+// camera.setFocalLength(180);
+// camera.updateProjectionMatrix();
+
+
+
+// //document.body.appendChild( renderer.domElement );
+// document.querySelector('#app').appendChild(renderer.domElement);
+
 const app = document.querySelector('#app');
 
-renderer.setSize(app.clientWidth, app.clientHeight)
+const camera = new THREE.PerspectiveCamera(75, 1, 0.1, 1000);
+
+const renderer = new THREE.WebGLRenderer({
+  antialias: true
+});
+
+app.appendChild(renderer.domElement);
+
+function resizeScene() {
+  const width = app.clientWidth;
+  const height = app.clientHeight;
+
+  if (width === 0 || height === 0) return;
+
+  // Resize the renderer without modifying CSS
+  renderer.setSize(width, height, false);
+
+  // Match the camera to the canvas
+  camera.aspect = width / height;
+
+  // Zoom out on narrow screens
+  // const focalLength = 180 * Math.min(1, camera.aspect);
+  // camera.setFocalLength(focalLength);
+const baseFOV = 12;
+
+camera.fov = THREE.MathUtils.radToDeg(
+  2 * Math.atan(
+    Math.tan(THREE.MathUtils.degToRad(baseFOV / 2))
+    / Math.min(1, camera.aspect)
+  )
+);
 
 
-// const controls = new OrbitControls( camera, renderer.domElement );
-// // controls.update() must be called after any manual changes to the camera's transform
-// camera.position.set( 0, 20, 100 );
-// controls.update();
-// function animate() {
-// 	// required if controls.enableDamping or controls.autoRotate are set to true
-// 	controls.update();
-// 	renderer.render( scene, camera );
-// }
-camera.setFocalLength(180);
-camera.updateProjectionMatrix();
+  camera.updateProjectionMatrix();
+}
 
-//camera.aspect = app.clientWidth / app.clientHeight;
-//camera.updateProjectionMatrix();
+resizeScene();
 
-
-
-//document.body.appendChild( renderer.domElement );
-document.querySelector('#app').appendChild(renderer.domElement);
+const resizeObserver = new ResizeObserver(resizeScene);
+resizeObserver.observe(app);
 
 const geometry = new THREE.BoxGeometry( 1, 1, 1 );
 const material = new THREE.MeshStandardMaterial( { 
@@ -106,7 +150,7 @@ claudia.scale.set(0.01,0.01,0.01);
 scene.background = new THREE.Color("rgb(3,200,3)");
 
 // camera.position.z = 7;
-camera.position.set( 2, -0.5, 30);
+camera.position.set( 0, -0.5, 30);
 
 function animate(time) {
   requestAnimationFrame(animate);
@@ -119,3 +163,6 @@ function animate(time) {
 }
 
 requestAnimationFrame(animate);
+
+
+

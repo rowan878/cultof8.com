@@ -4,6 +4,17 @@ body {
   background-color: rgb(3, 200, 3);
 }
 
+.announcement {
+  position: relative;
+  z-index: 2;
+
+  /* font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; */
+  font-weight: 900;
+  font-size: 24px;
+  line-height: 1.1;
+  padding: 10px;
+}
+
 /* Divides the page into the main site and QR strip */
 .site {
   display: grid;
@@ -65,3 +76,4 @@ a {
 
   z-index: 3;
 }
+
